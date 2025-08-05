@@ -1,0 +1,23 @@
+<p class="mt-2 px-2">
+    <!-- Titulo Base / Inicio / Home -->
+    <span>
+        @if (url) {<a [href]="url">{{tit}}</a>}
+        @else {<span>{{tit}}</span>}
+    </span>
+
+    <!-- Nivel 1 -->
+    @if (tit1) {
+    <span> /
+        @if (url1) {<a [href]="url1">{{tit1}}</a>}
+        @else {<span>{{tit1}}</span>}        
+    </span>
+    }
+
+    <!-- Nivel 2 -->
+    @if (tit2) {
+    <span> / 
+        @if (url2) {<a [href]="url2">{{tit2}}</a>}
+        @else {<span>{{tit2}}</span>}        
+    </span>
+    }
+</p>

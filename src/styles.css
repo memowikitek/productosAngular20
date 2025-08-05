@@ -1,0 +1,97 @@
+/* You can add global styles to this file, and also import other style files */
+:root {
+    --color-theme-bg: #fff; /*#444*/
+    --color-theme: #BDB76B; /*#F15A22*/
+    --color-theme1: #DAD37F; /*#F28759*/
+    --color-font: #111; /*#fff*/
+    --font-size: 12px;
+}
+
+
+html, body { height: 100%; background-color: var(--color-theme-bg);}
+body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }
+
+.screen-app {
+    padding: 0px 15px;
+}
+
+.example-container {
+  width: auto;
+  height: 750px;
+  background: #eee;
+}
+
+/*menu*/
+.menu {
+    list-style-type: none;
+    padding: 0;
+    margin: 0;
+    width: 100%; /* Ancho del menú vertical */
+    background-color: var(--color-theme-bg); /* Color de fondo */
+}
+
+.menu li {
+    border-bottom: 1px solid #ddd; 
+}
+
+.menu li a {
+    display: block;
+    color: #fff; 
+    padding: 10px 15px;
+    text-decoration: none; 
+    background-color: var(--color-theme);
+}
+
+.menu li a:hover {
+    background-color: var(--color-theme1);
+}
+
+/* Botones */
+.btn{
+    color: #fff;
+    font-weight: 600;
+    font-size: 14px;
+    padding: 8px 24px;
+    border-radius: 9px;
+    border: 1px solid rgb(189, 183, 107);
+    background-color: rgb(189, 183, 107);
+    cursor: pointer;
+}
+
+.btn-icon{
+    color: rgb(189, 183, 107);
+    font-weight: 600;
+    font-size: 14px;
+    padding: 8px 24px;
+    border: 0px;
+    background-color: transparent;
+    cursor: pointer;
+}
+
+.btn:hover {
+    background-color: rgb(218, 211, 127);
+    cursor: hand;
+}
+
+/*tabla*/
+.container__table{
+    margin-top: 18px;
+    border: 1px solid #888 !important;
+}
+
+.container__table
+.table__header{
+    font-family: Arial; 
+    color: #fff;
+    font-size: 14px;
+    font-weight: bold;
+    background-color: darkkhaki !important;
+    text-align: center;
+}
+
+.container__table
+.table__cell{
+    font-size: 12px;
+    text-align: center;
+}
+

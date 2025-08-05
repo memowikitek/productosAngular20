@@ -1,0 +1,12 @@
+p span span{
+    color: var(--color-font);
+}
+
+a {
+    color: var(--color-theme);
+    
+}
+
+a:hover{
+    color: var(--color-theme1);
+}

@@ -1,0 +1,62 @@
+<div class="row">
+  <div class="col-lg-12">
+    <app-title [titulo]="'Catálogo de productos'"></app-title> 
+    <button matButton="elevated" class="btn" (click)="showForm(0)">Agregar producto</button>
+  </div>
+  <div class="col-lg-12" *ngIf="form">
+    <h3>{{ titleForm }} producto</h3>
+      <div class="row">
+        <div class="col-3">
+          <mat-form-field appearance="outline" class="col-3">
+            <mat-label>Clave</mat-label>
+            <input matInput type="text" [(ngModel)]="clave" />
+          </mat-form-field>
+        </div>
+        <div class="col-3">
+          <mat-form-field appearance="outline" class="col-3">
+            <mat-label>Descripción</mat-label>
+            <input matInput type="text" [(ngModel)]="desc" />
+          </mat-form-field>
+        </div>
+        <div class="col-3">
+          <button matButton="elevated" class="btn" (click)="savePro()">Guardar</button>
+
+          <button matButton="elevated" class="btn" (click)="cancel()">Cancelar</button>
+        </div>
+      </div>
+  </div>
+</div>
+<div class="row">
+  <div class="col-lg-12">
+    <table mat-table [dataSource]="dataSource" class=" container__table mat-elevation-z8">
+
+      <!-- Position Column -->
+      <ng-container matColumnDef="clave">
+        <th mat-header-cell *matHeaderCellDef class="table__header"> Clave </th>
+        <td mat-cell class="table__cell" *matCellDef="let element"> {{element.clave}} </td>
+      </ng-container>
+
+      <!-- Name Column -->
+      <ng-container matColumnDef="descripcion">
+        <th mat-header-cell *matHeaderCellDef class="table__header"> Descripcion </th>
+        <td mat-cell class="table__cell" *matCellDef="let element"> {{element.descripcion}} </td>
+      </ng-container>
+
+      <!-- Action Column -->
+      <ng-container matColumnDef="accion">
+        <th mat-header-cell *matHeaderCellDef class="table__header"> Acciones </th>
+        <td mat-cell class="table__cell" *matCellDef="let element">
+          <button matButton="elevated" class="btn-icon" matTooltip="Editar" (click)="showForm(element.idProducto)">
+            <mat-icon aria-hidden="false" fontIcon="edit__icon"></mat-icon>
+          </button>
+          <button matButton="elevated" class="btn-icon" matTooltip="Borrar" (click)="delPro(element.idProducto)">
+            <mat-icon aria-hidden="false" fontIcon="delete"></mat-icon>
+          </button>
+        </td>
+      </ng-container>
+
+      <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+      <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+    </table>
+  </div>
+</div>
